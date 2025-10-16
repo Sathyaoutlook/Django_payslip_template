@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+{% block content %}
+<div class="page-gradient py-4 py-md-5">
+  <div class="container">
+    <div class="payslip-card mx-auto">
+      <div class="payslip-card-header d-flex align-items-center flex-wrap gap-3">
+        <img src="{% static 'images/logo.jpg' %}" alt="Logo" class="payslip-logo me-2" />
+        <h2 class="payslip-title mb-0 text-white text-center w-100">Payslip – {{ payslip.date|date:'F Y' }}</h2>
+      </div>
+      <div class="payslip-card-body">
+        <div class="row g-4 mb-3">
+          <div class="col-md-6">
+            <div class="info-line"><span class="label">Employee Name</span><span class="value">{{ payslip.employee.name }}</span></div>
+            <div class="info-line"><span class="label">Employee I'D</span><span class="value">{{ payslip.employee.employee_id }}</span></div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-line"><span class="label">Role</span><span class="value">{{ payslip.employee.role|default:'—' }}</span></div>
+            <div class="info-line"><span class="label">Date</span><span class="value">{{ payslip.date|date:'M j, Y' }}</span></div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-enhanced mb-0">
+            <thead class="sticky-top table-head">
+              <tr>
+                <th>Description</th>
+                <th>Amount (₹)</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-row">
+                <td>Basic Salary</td>
+                <td class="text-end">{{ payslip.base_salary|floatformat:2|intcomma }}</td>
+                <td class="text-center">Earnings</td>
+              </tr>
+              <tr class="table-row">
+                <td>Bonus</td>
+                <td class="text-end">{{ payslip.bonus|floatformat:2|intcomma }}</td>
+                <td class="text-center">Addition</td>
+              </tr>
+              <tr class="table-row">
+                <td>Penalty</td>
+                <td class="text-end">{{ payslip.penalty|floatformat:2|intcomma }}</td>
+                <td class="text-center">Deduction</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="netpay-wrap text-center mt-4">
+          <div class="netpay-ribbon">Total Earnings: ₹ {{ payslip.total_salary|add:payslip.bonus|floatformat:2|intcomma }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% block scripts %}
+<script>
+  (function(){
+    const btn = document.getElementById('download-pdf');
+    if(btn){ btn.addEventListener('click', function(){ window.print(); }); }
+  })();
+</script>
+{% endblock %}
+{% endblock %}
+
+

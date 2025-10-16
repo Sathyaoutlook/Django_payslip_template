@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+{% block content %}
+<style>
+  .modern-cards-row { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+  .modern-card { box-shadow:0 2px 12px rgba(0,0,0,0.07); border-radius:18px; overflow:hidden; background:#fff; max-width:350px; min-width:260px; flex:1 1 310px; display:flex; flex-direction:column; margin:12px 0; }
+  .card-header-emp { background: linear-gradient(90deg,#1e293b,#0ea5e9); color: #fff; font-weight: 600; font-size:1.1em; padding:16px 22px; }
+  .card-header-earn { background: linear-gradient(90deg,#16a34a,#22d3ee); color: #fff; font-weight: 600; font-size:1.1em; padding:16px 22px; }
+  .card-header-add-ded { background: linear-gradient(90deg,#e11d48,#fbbf24); color: #fff; font-weight: 600; font-size:1.1em; padding:16px 22px; }
+  .modern-card-body { padding:24px 22px; background: #fff; flex:1; }
+  .emp-detail-line { margin-bottom:8px; }
+  .emp-detail-label { font-weight:500;color:#64748b;width:115px;display:inline-block; }
+  .amount-positive { color:#15803d;font-weight:700;font-size:1.22em; }
+  .amount-negative { color:#b91c1c;font-weight:700;font-size:1.22em; }
+  /* Total Earnings Badge */
+  .modern-total-badge {
+    margin: 38px auto 0 auto;
+    display: flex; justify-content: center;
+  }
+  .modern-total-badge-inner {
+    background: linear-gradient(135deg,#16a34a,#22d3ee);
+    color: #fff;
+    font-weight:900;
+    font-size:2.2em;
+    border-radius:50%;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 22px #5eead4af;
+    border:6px solid #fff;
+  }
+  @media (max-width:900px){
+    .modern-cards-row { flex-direction: column; gap: 20px; align-items:center; }
+    .modern-card { max-width:95vw; min-width:0; }
+  }
+</style>
+<div class="container py-4">
+  <div class="modern-cards-row">
+    <!-- Card 1: Employee Details -->
+    <div class="modern-card">
+      <div class="card-header-emp">Employee Details</div>
+      <div class="modern-card-body">
+        <div class="emp-detail-line"><span class="emp-detail-label">Name:</span> {{ payslip.employee.name }}</div>
+        <div class="emp-detail-line"><span class="emp-detail-label">Employee ID:</span> {{ payslip.employee.employee_id }}</div>
+        <div class="emp-detail-line"><span class="emp-detail-label">Role:</span> {{ payslip.employee.role|default:'—' }}</div>
+        <div class="emp-detail-line"><span class="emp-detail-label">Date:</span> {{ payslip.date|date:'M j, Y' }}</div>
+        <div class="emp-detail-line"><span class="emp-detail-label">Work Days:</span> {{ payslip.work_days }}</div>
+        <div class="emp-detail-line"><span class="emp-detail-label">Attendance:</span> {{ payslip.attendance }}</div>
+        <div class="emp-detail-line"><span class="emp-detail-label">Absence:</span> {{ payslip.absence }}</div>
+      </div>
+    </div>
+    <!-- Card 2: Earnings -->
+    <div class="modern-card">
+      <div class="card-header-earn">Earnings</div>
+      <div class="modern-card-body">
+        <div>Base Salary:</div>
+        <div class="amount-positive">₹ {{ payslip.base_salary|floatformat:2|intcomma }}</div>
+      </div>
+    </div>
+    <!-- Card 3: Additions & Deductions -->
+    <div class="modern-card">
+      <div class="card-header-add-ded">Additions &amp; Deductions</div>
+      <div class="modern-card-body">
+        <div class="mb-3">
+          <span>Bonus: <span class="amount-positive">+ ₹ {{ payslip.bonus|floatformat:2|intcomma }}</span></span>
+        </div>
+        <div class="mb-3">
+          <span>Deduction: <span class="amount-negative">− ₹ {{ payslip.penalty|floatformat:2|intcomma }}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Highlighted Circle at Bottom Center -->
+  <div class="modern-total-badge">
+    <div class="modern-total-badge-inner">
+      <div class="text-center w-100">
+        ₹ {{ payslip.total_salary|add:payslip.bonus|floatformat:2|intcomma }}
+        <div class="fs-6 mt-2" style="font-weight:600;letter-spacing:.5px;">Total Earnings</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

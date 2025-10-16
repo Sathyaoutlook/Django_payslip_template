@@ -1,0 +1,6 @@
+.login-container{background-image:url('../images/login_page_background.png');background-size:cover;min-height:100vh}
+.login-wrapper{background-color:rgba(255,255,255,.8);border-radius:8px}
+.login-title{font-family:"Quicksand",sans-serif}
+.custom-input-icon{border:none}
+.pointer{cursor:pointer}
+

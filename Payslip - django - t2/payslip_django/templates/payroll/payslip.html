@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+{% block content %}
+<div class="page-gradient py-4 py-md-5">
+  <div class="container">
+    <div class="payslip-card mx-auto">
+      <div class="payslip-card-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <img src="{% static 'images/logo.jpg' %}" alt="Logo" class="payslip-logo" />
+        </div>
+        <h2 class="payslip-title mb-0 text-white text-center flex-grow-1">Payslip – {{ payslip.date|date:'F Y' }}</h2>
+        <div class="d-flex gap-2 ms-auto">
+          <a class="btn btn-modern-primary shadow-sm" href="{% url 'dashboard' %}">💾 Save</a>
+          <button class="btn btn-modern-secondary shadow-sm" id="download-pdf">📥 Download PDF</button>
+        </div>
+      </div>
+
+      <div class="payslip-card-body">
+        <div class="row g-4 mb-3">
+          <div class="col-md-6">
+            <div class="info-line"><span class="label">Employee Name</span><span class="value">{{ payslip.employee.name }}</span></div>
+            <div class="info-line"><span class="label">Employee I'D</span><span class="value">{{ payslip.employee.employee_id }}</span></div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-line"><span class="label">Role</span><span class="value">{{ payslip.employee.role|default:'—' }}</span></div>
+            <div class="info-line"><span class="label">Date</span><span class="value">{{ payslip.date|date:'M j, Y' }}</span></div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-enhanced">
+            <thead class="sticky-top table-head">
+              <tr>
+                <th colspan="2" class="text-center">Employee Details</th>
+                <th colspan="2" class="text-center">Earnings</th>
+                <th class="text-center">Additions</th>
+                <th class="text-center">Deductions</th>
+              </tr>
+              <tr>
+                <th>Employee I'D</th>
+                <th>Employee Name</th>
+                <th class="text-end">Basic Salary</th>
+                <th class="text-end">Total Salary</th>
+                <th class="text-end"></th>
+                <th class="text-end"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-row">
+                <td>{{ payslip.employee.employee_id }}</td>
+                <td>{{ payslip.employee.name }}</td>
+                <td class="text-end">{{ payslip.base_salary|floatformat:2|intcomma }}</td>
+                <td class="text-end">{{ payslip.total_salary|floatformat:2|intcomma }}</td>
+                <td class="text-end">{{ payslip.bonus|floatformat:2|intcomma }}</td>
+                <td class="text-end">{{ payslip.penalty|floatformat:2|intcomma }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="netpay-wrap text-center mt-4">
+          <div class="netpay">Total Earnings: ₹ {{ payslip.total_salary|add:payslip.bonus|floatformat:2|intcomma }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% block scripts %}
+<script>
+  (function(){
+    const btn = document.getElementById('download-pdf');
+    if(btn){
+      btn.addEventListener('click', function(){ window.print(); });
+    }
+  })();
+</script>
+{% endblock %}
+{% endblock %}
+
+

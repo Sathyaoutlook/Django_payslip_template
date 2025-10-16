@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="login-container d-flex align-items-center justify-content-center">
+    <div class="row w-100 justify-content-center">
+        <div class="col-12 col-md-12 col-lg-12 col-xl-8">
+            <div class="login-wrapper">
+                <div class="p-4 p-md-5">
+                    <div class="row">
+                        <div class="col-12 col-md-6 text-center mb-4 mb-md-0">
+                            <img src="{% static 'images/logo.jpg' %}" alt="App logo" class="login-logo img-fluid rounded-circle mb-4" style="max-width: 400px;" />
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-6">
+                            <h2 class="text-center login-title fs-1 fw-bold pb-5">Login</h2>
+                            <form method="post">
+                                {% csrf_token %}
+                                {% if form.non_field_errors %}
+                                <div class="alert alert-danger" role="alert">
+                                  {{ form.non_field_errors.0 }}
+                                </div>
+                                {% endif %}
+                                <div class="mb-4">
+                                    <div class="custom-input-group input-group">
+                                        <span class="input-group-text bg-transparent custom-input-icon">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+                                        {{ form.username }}
+                                    </div>
+                                    {% if form.username.errors %}<p class="text-danger small">{{ form.username.errors.0 }}</p>{% endif %}
+                                </div>
+                                <div class="mb-2">
+                                    <div class="custom-input-group input-group">
+                                        <span class="input-group-text bg-transparent custom-input-icon">
+                                            <i class="bi bi-lock"></i>
+                                        </span>
+                                        {{ form.password }}
+                                    </div>
+                                    {% if form.password.errors %}<p class="text-danger small">{{ form.password.errors.0 }}</p>{% endif %}
+                                </div>
+                                <div class="text-end mb-2">
+                                    <a href="#" class="text-decoration-none fw-bold text-dark login-title small">Forgot Password?</a>
+                                </div>
+                                <button type="submit" class="btn btn-warning w-100 py-2 mb-2 text-muted fw-bold fs-5 login-title" style="letter-spacing: 1px;">Login</button>
+                                <div class="text-center">
+                                    <span class="text-dark login-title small">Don't have an account? </span>
+                                    <a href="{% url 'register' %}" class="btn btn-link text-dark p-0 login-title small">Register</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

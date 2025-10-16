@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+{% block content %}
+<div class="page-gradient py-4 py-md-5">
+  <div class="container">
+    <div class="payslip-card mx-auto pb-4">
+      <div class="payslip-card-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <img src="{% static 'images/logo.jpg' %}" alt="Logo" class="payslip-logo" />
+        </div>
+        <h2 class="payslip-title mb-0 text-white text-center flex-grow-1">Payslip – {{ payslip.date|date:'F Y' }}</h2>
+        <div class="d-flex gap-2 ms-auto">
+          <a class="btn btn-modern-primary shadow-sm" href="{% url 'dashboard' %}">💾 Save</a>
+          <button class="btn btn-modern-secondary shadow-sm" id="download-pdf">📥 Download PDF</button>
+        </div>
+      </div>
+      <div class="row g-4 justify-content-center mt-2 payslip-cards-responsive">
+        <!-- CARD 1: Employee Details -->
+        <div class="col-12 col-md-4">
+          <div class="modern-card">
+            <div class="modern-card-header details-header">Employee Details</div>
+            <div class="modern-card-body">
+              <div class="info-list">
+                <div><span>Employee Name:</span> <b>{{ payslip.employee.name }}</b></div>
+                <div><span>Employee ID:</span> <b>{{ payslip.employee.employee_id }}</b></div>
+                <div><span>Role:</span> <b>{{ payslip.employee.role|default:'—' }}</b></div>
+                <div><span>Date:</span> <b>{{ payslip.date|date:'M j, Y' }}</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- CARD 2: Earnings -->
+        <div class="col-12 col-md-4">
+          <div class="modern-card">
+            <div class="modern-card-header earnings-header">Earnings</div>
+            <div class="modern-card-body">
+              <div class="info-list">
+                <div><span>Basic Salary:</span> <b>₹{{ payslip.base_salary|floatformat:2|intcomma }}</b></div>
+                <div><span>Total Salary:</span> <b>₹{{ payslip.total_salary|floatformat:2|intcomma }}</b></div>
+                {% if payslip.bonus %}
+                  <div><span>Bonus:</span> <b>₹{{ payslip.bonus|floatformat:2|intcomma }}</b></div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- CARD 3: Additions & Deductions -->
+        <div class="col-12 col-md-4">
+          <div class="modern-card">
+            <div class="modern-card-header adddeduct-header">Additions & Deductions</div>
+            <div class="modern-card-body">
+              <div class="info-list">
+                <div><span>Additions (Bonus):</span> <b>₹{{ payslip.bonus|floatformat:2|intcomma }}</b></div>
+                <div><span>Deductions (Penalty):</span> <b>₹{{ payslip.penalty|floatformat:2|intcomma }}</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center mt-4">
+        <div class="earnings-badge">
+          <div class="badge-text">Total Earnings:</div>
+          <div class="badge-amount">₹{{ payslip.total_salary|add:payslip.bonus|floatformat:2|intcomma }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% block scripts %}
+<script>
+  (function(){
+    const btn = document.getElementById('download-pdf');
+    if(btn){
+      btn.addEventListener('click', function(){ window.print(); });
+    }
+  })();
+</script>
+{% endblock %}
+{% endblock %}
+
+

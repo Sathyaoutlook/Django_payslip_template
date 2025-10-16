@@ -1,0 +1,158 @@
+.sidebars {
+    width: 190px;
+    min-height: 100vh;
+}
+
+.main-content {
+    min-height: 100vh;
+    background-color: #fff;
+}
+.paysliphead{
+  font-family: "Quicksand", sans-serif;
+  
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.table.table-enhanced { border-collapse: collapse; border-spacing: 0; }
+.table.table-enhanced th {
+    border: 1px solid #FFFFFF; /* white borders on header per request */
+    background-color: #1E293B;
+    color: #FFFFFF;
+}
+
+.table.table-enhanced td {
+    border: 1px solid #E2E8F0; /* light gray for body cells */
+    background-color: #FFFFFF;
+}
+
+/* Increase specificity to override Bootstrap's table border color */
+.table.table-enhanced > :not(caption) > * > * { border-color: #E2E8F0 !important; }
+.table.table-enhanced thead.table-head > tr > th { border-color: #FFFFFF !important; }
+
+/* Zebra rows for readability */
+.table-enhanced tbody .table-row:nth-child(odd) td { background-color: #FFFFFF; }
+.table-enhanced tbody .table-row:nth-child(even) td { background-color: #F1F5F9; }
+.table-enhanced tbody .table-row:hover td { background-color: #E2E8F0; }
+
+/* Make table header sticky within the card */
+.sticky-top { position: sticky; top: 0; z-index: 5; }
+
+/* Modern container and header */
+.page-gradient{background:#F9FAFB}
+.payslip-card{max-width:900px;background:#FFFFFF;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.10);overflow:hidden}
+.payslip-card-header{background:linear-gradient(135deg,#1E40AF,#0F172A);padding:16px 20px}
+.payslip-logo{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.payslip-title{font-weight:700;letter-spacing:.3px}
+.payslip-card-body{padding:20px}
+.info-line{display:grid;grid-template-columns:180px 1fr;column-gap:16px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,.08)}
+.info-line .label{font-weight:600;color:#495057;white-space:nowrap}
+.info-line .value{color:#212529;justify-self:start}
+.table-head th{background:#1E293B;color:#FFFFFF;border-color:#1E293B}
+.netpay-wrap{display:flex;justify-content:center}
+.netpay{display:inline-block;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;border-radius:999px;padding:10px 16px;font-weight:700}
+
+@media (max-width: 576px){
+  .payslip-card-body{padding:16px}
+  .payslip-title{font-size:20px}
+  .info-line{grid-template-columns:1fr;row-gap:4px}
+  .info-line .label{opacity:.8}
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #ffca2c;
+    border-color: #ffc720;
+    color: #000;
+}
+
+.btn-dark {
+    background-color: #343a40;
+    border-color: #343a40;
+    color: #fff;
+}
+
+.btn-dark:hover {
+    background-color: #23272b;
+    border-color: #1d2124;
+}
+.paydetails{
+    background-color:red;
+}
+@media (max-width:600px) {
+.sidebars {
+    width: 100%;
+    min-height: 100%;
+}
+.formbox{
+    width: 100% !important;
+}
+
+}
+
+/* New modern button classes */
+.btn-modern-primary{background:#2563EB;border-color:#2563EB;color:#fff}
+.btn-modern-primary:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.btn-modern-secondary{background:#0EA5E9;border-color:#0EA5E9;color:#fff}
+.btn-modern-secondary:hover{background:#0284C7;border-color:#0284C7;color:#fff}
+
+/* Modern cards for payslip */
+.payslip-cards-responsive {margin-top: 1.5rem; margin-bottom: 2rem;}
+.modern-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 3px 20px rgba(0,0,0,0.09);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.modern-card-header {
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing:1px;
+  color: #fff;
+}
+.details-header { background: #1E293B; }
+.earnings-header { background: #059669; }
+.adddeduct-header { background: #EF4444; }
+.modern-card-body { padding: 18px 20px; }
+.info-list { display:flex; flex-direction:column; gap:10px; font-size:16px; }
+.info-list span { color:#52525b; font-weight:600; width: 130px; display:inline-block; }
+.earnings-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #e0f2fe;
+  border: 4px solid #38bdf8;
+  color: #0369a1;
+  border-radius: 50%;
+  width: 130px;
+  height: 130px;
+  font-weight: bold;
+  box-shadow:0 4px 16px rgba(14,165,233,0.13);
+}
+.badge-text {font-size: 15px; padding-top:14px; color: #0369a1;}
+.badge-amount {font-size: 22px; font-weight:800; color: #0284c7;}
+@media(max-width: 900px){
+  .modern-card-body{padding:16px 10px;}
+  .modern-card-header{font-size:16px;padding:10px 13px;}
+  .earnings-badge{width: 105px; height: 105px;}
+  .badge-amount{font-size: 18px;}
+}
+@media(max-width:768px){
+  .payslip-cards-responsive > div[class^='col-'] {
+    max-width: 100%; flex: 0 0 100%;
+  }
+  .modern-card{margin-bottom:18px;}
+  .earnings-badge{width:90px;height:90px;}
+}
+

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-md-flex">
+  <div class="navigation bg-dark text-white p-4">
+    <ul class="nav flex-column">
+      <li class="nav-item mb-3"><a href="{% url 'dashboard' %}" class="navLinks">Overview</a></li>
+      <li class="nav-item mb-3"><a href="{% url 'payroll' %}" class="navLinks">Payroll</a></li>
+      <li class="nav-item mb-3"><a href="#" class="navLinks">Payslip</a></li>
+    </ul>
+  </div>
+  <div class="main-content flex-grow-1 p-4">
+    <div class="d-md-flex justify-content-between align-items-center mb-4">
+      <h2 class='formHeader fw-semibold'>Payroll Details</h2>
+      <div>
+        <button class="btn btn-dark me-2">This Month <i class="bi bi-calendar ms-2"></i></button>
+        <button class="btn btn-warning">Download</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body" style="background: #ffe69c;">
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-4">
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Employee</label>{{ form.employee }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Date</label>{{ form.date }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Basic Salary</label>{{ form.base_salary }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Total Salary</label>{{ form.total_salary }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">No of Working Days</label>{{ form.work_days }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Total Present Days</label>{{ form.attendance }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Total Leave Days</label>{{ form.absence }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Additions</label>{{ form.bonus }}</div></div>
+            <div class="col-md-4"><div class="form-group"><label class="form-label">Deductions</label>{{ form.penalty }}</div></div>
+            <div class="col-12 text-center d-flex justify-content-center gap-5 my-5">
+              <button type="submit" class="btn btn-warning me-2 px-4">Submit Payroll</button>
+              <a href="{% url 'dashboard' %}" class="btn btn-dark px-4">Cancel</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

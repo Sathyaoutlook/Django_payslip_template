@@ -1,0 +1,109 @@
+.sidebars {
+    width: 190px;
+    min-height: 100vh;
+}
+
+.main-content {
+    min-height: 100vh;
+    background-color: #fff;
+}
+.paysliphead{
+  font-family: "Quicksand", sans-serif;
+  
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.table.table-enhanced { border-collapse: collapse; border-spacing: 0; }
+.table.table-enhanced th {
+    border: 1px solid #FFFFFF; /* white borders on header per request */
+    background-color: #1E293B;
+    color: #FFFFFF;
+}
+
+.table.table-enhanced td {
+    border: 1px solid #E2E8F0; /* light gray for body cells */
+    background-color: #FFFFFF;
+}
+
+/* Increase specificity to override Bootstrap's table border color */
+.table.table-enhanced > :not(caption) > * > * { border-color: #E2E8F0 !important; }
+.table.table-enhanced thead.table-head > tr > th { border-color: #FFFFFF !important; }
+
+/* Zebra rows for readability */
+.table-enhanced tbody .table-row:nth-child(odd) td { background-color: #FFFFFF; }
+.table-enhanced tbody .table-row:nth-child(even) td { background-color: #F1F5F9; }
+.table-enhanced tbody .table-row:hover td { background-color: #E2E8F0; }
+
+/* Make table header sticky within the card */
+.sticky-top { position: sticky; top: 0; z-index: 5; }
+
+/* Modern container and header */
+.page-gradient{background:#F9FAFB}
+.payslip-card{max-width:900px;background:#FFFFFF;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.10);overflow:hidden}
+.payslip-card-header{background:linear-gradient(90deg,#2563EB 0%,#2dd4bf 100%);padding:20px}
+.payslip-logo{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.payslip-title{font-weight:700;letter-spacing:.3px}
+.payslip-card-body{padding:20px}
+.info-line{display:grid;grid-template-columns:180px 1fr;column-gap:16px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,.08)}
+.info-line .label{font-weight:600;color:#495057;white-space:nowrap}
+.info-line .value{color:#212529;justify-self:start}
+.table-head th{background:#1E293B;color:#FFFFFF;border-color:#1E293B}
+.netpay-wrap{display:flex;justify-content:center}
+.netpay{display:inline-block;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;border-radius:999px;padding:10px 16px;font-weight:700}
+
+/* Bolder total earnings ribbon */
+.netpay-ribbon{display:inline-block;background:linear-gradient(90deg,#2dd4bf,#2563EB);color:#fff;border-radius:24px;padding:16px 28px;font-weight:900;font-size:1.35rem;box-shadow:0 2px 14px 0 rgba(45,212,191,0.18);letter-spacing:1px;}
+
+@media (max-width: 576px){
+  .payslip-card-body{padding:16px}
+  .payslip-title{font-size:20px}
+  .info-line{grid-template-columns:1fr;row-gap:4px}
+  .info-line .label{opacity:.8}
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #ffca2c;
+    border-color: #ffc720;
+    color: #000;
+}
+
+.btn-dark {
+    background-color: #343a40;
+    border-color: #343a40;
+    color: #fff;
+}
+
+.btn-dark:hover {
+    background-color: #23272b;
+    border-color: #1d2124;
+}
+.paydetails{
+    background-color:red;
+}
+@media (max-width:600px) {
+.sidebars {
+    width: 100%;
+    min-height: 100%;
+}
+.formbox{
+    width: 100% !important;
+}
+
+}
+
+/* New modern button classes */
+.btn-modern-primary{background:#2563EB;border-color:#2563EB;color:#fff}
+.btn-modern-primary:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.btn-modern-secondary{background:#0EA5E9;border-color:#0EA5E9;color:#fff}
+.btn-modern-secondary:hover{background:#0284C7;border-color:#0284C7;color:#fff}
+

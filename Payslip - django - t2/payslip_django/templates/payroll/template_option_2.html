@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+{% block content %}
+<div class="page-gradient py-4 py-md-5">
+  <div class="container">
+    <div class="payslip-card mx-auto shadow-lg border-0 rounded-4">
+      <!-- Top Banner -->
+      <div class="payslip-card-header d-flex align-items-center" style="background:linear-gradient(135deg,#181c29 70%,#34384f); border-radius:18px 18px 0 0; padding:22px 28px;">
+        <img src="{% static 'images/logo.jpg' %}" alt="Logo" style="height:48px;width:48px;object-fit:cover;border-radius:50%;background:white;padding:4px;">
+        <h1 class="ms-4 mb-0 flex-grow-1 text-white" style="font-weight:700;font-size:2rem;letter-spacing:.5px;">Payslip &ndash; {{ payslip.date|date:'F Y' }}</h1>
+      </div>
+      <div class="p-4" style="background:#F5F6FA;">
+        <!-- Employee Details -->
+        <div class="rounded-4 shadow-sm border p-4 mb-4" style="background:#F7FAFC;">
+          <div class="row mb-2">
+            <div class="col-md-6 py-1"><strong>Employee Name:</strong> {{ payslip.employee.name }}</div>
+            <div class="col-md-6 py-1"><strong>Employee ID:</strong> {{ payslip.employee.employee_id }}</div>
+          </div>
+          <div class="row mb-2">
+            <div class="col-md-6 py-1"><strong>Role:</strong> {{ payslip.employee.role|default:'—' }}</div>
+            <div class="col-md-6 py-1"><strong>Date:</strong> {{ payslip.date|date:'M j, Y' }}</div>
+          </div>
+          <div class="row mb-2">
+            <div class="col-md-4 py-1"><strong>Work Days:</strong> {{ payslip.work_days }}</div>
+            <div class="col-md-4 py-1"><strong>Attendance:</strong> {{ payslip.attendance }}</div>
+            <div class="col-md-4 py-1"><strong>Absence:</strong> {{ payslip.absence }}</div>
+          </div>
+        </div>
+        <!-- Breakdown Boxes -->
+        <div class="row mb-3 g-4 text-center">
+          <div class="col-md-4">
+            <div class="rounded-4 py-4 px-3 h-100" style="background:#DCFCE7; box-shadow:0 4px 18px #bbf7d0;">
+              <div class="fw-bold text-success mb-1" style="font-size:1.2em">Earnings</div>
+              <div class="display-6 fw-bold" style="color:#166534">₹ {{ payslip.base_salary|floatformat:2|intcomma }}</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rounded-4 py-4 px-3 h-100" style="background:#E0F2FE; box-shadow:0 4px 18px #bae6fd;">
+              <div class="fw-bold text-primary mb-1" style="font-size:1.2em">Additions</div>
+              <div class="display-6 fw-bold text-primary">+ ₹ {{ payslip.bonus|floatformat:2|intcomma }}</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rounded-4 py-4 px-3 h-100" style="background:#FEE2E2; box-shadow:0 4px 18px #fecaca;">
+              <div class="fw-bold text-danger mb-1" style="font-size:1.2em">Deductions</div>
+              <div class="display-6 fw-bold text-danger">− ₹ {{ payslip.penalty|floatformat:2|intcomma }}</div>
+            </div>
+          </div>
+        </div>
+        <!-- Total Earnings -->
+        <div class="text-center my-4">
+          <div class="rounded-4 py-4 px-3 mx-auto" style="max-width:420px;background:#22c55e;color:white;font-size:2.1rem;font-weight:800;box-shadow:0 2px 16px #22c55ecc;">
+            Total Earnings: ₹ {{ payslip.total_salary|add:payslip.bonus|floatformat:2|intcomma }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

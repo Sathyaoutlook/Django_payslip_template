@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="d-md-flex position-relative">
+  <div class="navigation bg-dark text-white p-4">
+    <ul class="nav flex-column">
+      <li class="nav-item mb-3"><a href="{% url 'dashboard' %}" class="navLinks"><i class="bi bi-palette me-2"></i>Overview</a></li>
+      <li class="nav-item mb-3"><a href="{% url 'payroll' %}" class="navLinks d-flex align-items-center">Payroll</a></li>
+      <li class="nav-item mb-3"><a href="#" class="navLinks">Payslip</a></li>
+    </ul>
+  </div>
+  <div class="content-area flex-grow-1 px-md-3 py-4">
+    <div class="header d-flex justify-content-between top-section p-4 align-items-center">
+      <h2 class="pb-2 pb-md-0 greeting-text">Good Morning !!!</h2>
+      <div class="d-flex gap-3 align-items-center">
+        <div class="position-relative me-3">
+          <input type="search" class="search-control me-4" placeholder="Search" />
+          <i class="bi bi-search position-absolute me-5 end-0 top-50 translate-middle-y me-2 text-warning"></i>
+        </div>
+        <div class="position-relative me-3">
+          <i class="bi bi-bell fs-5"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">1</span>
+        </div>
+        <img src="{% static 'images/Ellipse_43.png' %}" alt="Profile" class="rounded-circle me-5" width="40" height="40" />
+      </div>
+    </div>
+    <div class="row main-section mt-4">
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card bg-warning h-100">
+            <div class="card-body stat-container d-flex align-items-center">
+              <div class="icon-wrapper me-3"><img src="{% static 'images/Vector_1.png' %}" alt="Total Employees" class="stat-icon" /></div>
+              <h6 class="card-title stat-label mb-1 fs-3">Total Employees</h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-warning h-100">
+            <div class="card-body stat-container d-flex align-items-center">
+              <div class="icon-wrapper me-3"><img src="{% static 'images/Vector_2.png' %}" alt="Number Of Leave" class="stat-icon" /></div>
+              <h6 class="card-title stat-label mb-1 fs-3">Number Of Leave</h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-warning h-100">
+            <div class="card-body stat-container d-flex align-items-center">
+              <div class="icon-wrapper me-3"><img src="{% static 'images/Vector_3.png' %}" alt="New Employees" class="stat-icon" /></div>
+              <h6 class="card-title stat-label mb-1 fs-3">New Employee's</h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-warning h-100">
+            <div class="card-body stat-container d-flex align-items-center">
+              <div class="icon-wrapper me-3"><img src="{% static 'images/Vector_4.png' %}" alt="Holiday of this Year" class="stat-icon" /></div>
+              <h6 class="card-title stat-label mb-1 fs-3">Holiday of this Year</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h5 class="fs-3 ps-lg-5 pt-3 calendar-title">Calendar</h5>
+        <div class="card mx-lg-5 rounded-1 calendar-wrapper" style="background: #feeba8;">
+          <div class="card-body">
+            <!-- Placeholder; React calendar replaced -->
+            <div class="bg-transparent">Calendar</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 pb-4">
+        <div class="d-flex justify-content-between px-3 mb-3">
+          <h5 class="card-title meeting-header mb-0 fs-3">Upcoming Meetings</h5>
+          <a href="#" class="text-decoration-none text-danger meeting-header fw-bold">View All</a>
+        </div>
+        <div class="card mx-4" style="background: #fedeab;">
+          <div class="card-body bg-transparent p-3">
+            {% for meeting in meetings %}
+            <div class="event-card p-3 mb-3 bg-transparent rounded">
+              <div class="d-flex justify-content-between align-items-center border-dark">
+                <h6 class="mb-1 event-text fs-3">{{ meeting.title }} - {{ meeting.time }}</h6>
+                <div class="text-end">
+                  <div class="fw-bold event-text fs-5">{{ meeting.day }}</div>
+                  <div class="small event-text text-muted">{{ meeting.date }}</div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
